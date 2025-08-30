@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reCAPTCHA v2 Demo</title>
+  <!-- Load reCAPTCHA v2 -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+    form {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input[type="submit"] {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <form id="loginForm" onsubmit="return verifyCaptcha()">
+    <h2>Login Form</h2>
+    <!-- reCAPTCHA v2 checkbox -->
+    <div class="g-recaptcha" data-sitekey="6Ldd6LcrAAAAABJitFlYleQ9fyAP8kEFCcWIRVtm"></div>
+    <br/>
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    function verifyCaptcha() {
+      const response = grecaptcha.getResponse();
+      if (response.length === 0) {
+        alert("Please verify that you are not a robot.");
+        return false; // prevent form submission
+      } else {
+        // Redirect if captcha is completed
+        window.location.href = "https://sandeep-portfolio-six.vercel.app/";
+        return false; // prevent actual form submission
+      }
+    }
+  </script>
+</body>
+</html>
