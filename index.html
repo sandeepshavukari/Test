@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>reCAPTCHA v2 Demo</title>
-  <!-- Load reCAPTCHA v2 -->
+  <!-- Load reCAPTCHA v2 API -->
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <style>
     body {
@@ -31,10 +31,10 @@
   </style>
 </head>
 <body>
-  <form id="loginForm" onsubmit="return verifyCaptcha()">
+  <form onsubmit="return verifyCaptcha()">
     <h2>Login Form</h2>
-    <!-- reCAPTCHA v2 checkbox -->
-    <div class="g-recaptcha" data-sitekey="6Ldd6LcrAAAAABJitFlYleQ9fyAP8kEFCcWIRVtm"></div>
+    <!-- reCAPTCHA checkbox -->
+    <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
     <br/>
     <input type="submit" value="Submit">
   </form>
@@ -46,9 +46,9 @@
         alert("Please verify that you are not a robot.");
         return false; // prevent form submission
       } else {
-        // Redirect if captcha is completed
+        // Redirect to portfolio
         window.location.href = "https://sandeep-portfolio-six.vercel.app/";
-        return false; // prevent actual form submission
+        return false; // prevent actual form submission for demo
       }
     }
   </script>
